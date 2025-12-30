@@ -1,0 +1,42 @@
+version: "3.8"
+services:
+  db:
+    image: postgres:15
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: project_management
+      POSTGRES_USER: nocobase
+      POSTGRES_PASSWORD: nocobase
+    ports:
+      - "54322:5432"
+    volumes:
+      - ../storage/project-management/postgres:/var/lib/postgresql/data
+
+  app:
+    image: node:20-bookworm
+    restart: unless-stopped
+    working_dir: /app
+    environment:
+      DB_DIALECT: postgres
+      DB_DATABASE: project_management
+      DB_USER: nocobase
+      DB_PASSWORD: nocobase
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_TIMEZONE: +00:00
+      APP_PORT: 13000
+    command: >
+      bash -c "yarn install &&
+      yarn run:example app/project-management db:sync &&
+      yarn run:example app/project-management start"
+    volumes:
+      - ..:/app
+    ports:
+      - "13000:13000"
+    depends_on:
+      - db
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:13000/"]
+      interval: 15s
+      timeout: 5s
+      retries: 5

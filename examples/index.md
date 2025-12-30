@@ -4,6 +4,7 @@
 
 - [最简单的单应用](./app/single-app.ts)
 - [支持多应用（子应用）](./app/multi-app.ts)
+- [项目管理基础模型（Dashboard、任务 ve siparişler）](./app/project-management.ts)
 - 配置 Resources 和 Actions
   - [最简单的 resource actions](./app/resource-actions/simple.ts)
   - [带默认参数的 Action](./app/resource-actions/action-with-default-options.ts)
